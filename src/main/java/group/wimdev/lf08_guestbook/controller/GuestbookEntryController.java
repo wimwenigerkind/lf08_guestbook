@@ -23,4 +23,9 @@ public class GuestbookEntryController {
     public ResponseEntity<GuestbookEntry> findGuestbookEntryById(@PathVariable Long id) {
         return new ResponseEntity<>(repository.findById(id).get(), HttpStatus.OK);
     }
+
+    @GetMapping
+    public ResponseEntity<Iterable<GuestbookEntry>> findAllGuestbookEntries() {
+        return ResponseEntity.ok((repository.findAll()));
+    }
 }

@@ -26,6 +26,6 @@ public class GuestbookEntryController {
 
     @GetMapping
     public ResponseEntity<Iterable<GuestbookEntry>> findAllGuestbookEntries() {
-        return ResponseEntity.ok((repository.findAll()));
+        return ResponseEntity.ok((repository.findAllByOrderByIdDesc()));
     }
 }

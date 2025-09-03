@@ -16,3 +16,7 @@ xh http://localhost:8080/api/v1/guestbook/1
 ```shell
 xh http://localhost:8080/api/v1/guestbook
 ```
+
+```shell
+xh "http://localhost:8080/api/v1/guestbook?year=2025"
+```

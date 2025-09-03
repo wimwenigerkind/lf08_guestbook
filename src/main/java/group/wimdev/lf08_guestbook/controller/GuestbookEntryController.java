@@ -39,4 +39,20 @@ public class GuestbookEntryController {
             return ResponseEntity.ok(this.repository.findAllByDateBetweenOrderByDateDesc(LocalDate.of(year, 1, 1), LocalDate.of(year, 12, 31)));
         }
     }
+
+    @PutMapping
+    public ResponseEntity<GuestbookEntry> updateGuestbookEntry(@RequestBody GuestbookEntry entryToUpdate) {
+       Long id = entryToUpdate.getId();
+       Optional<GuestbookEntry> response = this.repository.findById(id)
+               .map(entry -> {
+                   entry.setTitle(entryToUpdate.getTitle());
+                   entry.setComment(entryToUpdate.getComment());
+                   entry.setCommenter(entryToUpdate.getCommenter());
+                   return this.repository.save(entry);
+               });
+       if (response.isPresent()) {
+           return new ResponseEntity<>(response.get(), HttpStatus.OK);
+       }
+       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
 }

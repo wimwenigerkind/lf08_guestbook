@@ -1,0 +1,8 @@
+# LF08 Guestbook
+
+## GuestbookEntry
+
+### createGuestbookEntry
+```shell
+xh http://localhost:8080/api/v1/guestbook title="My Guestbook Entry" comment="Cool Guestbook" commenter=Wim
+```

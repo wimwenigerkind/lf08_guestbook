@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/v1/guestbook")
 public class GuestbookEntryController {
@@ -21,7 +23,11 @@ public class GuestbookEntryController {
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<GuestbookEntry> findGuestbookEntryById(@PathVariable Long id) {
-        return new ResponseEntity<>(repository.findById(id).get(), HttpStatus.OK);
+        Optional <GuestbookEntry> entry = repository.findById(id);
+        if (entry.isPresent()) {
+            return new ResponseEntity<>(entry.get(), HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
     @GetMapping

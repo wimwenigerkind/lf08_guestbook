@@ -25,3 +25,8 @@ xh "http://localhost:8080/api/v1/guestbook?year=2025"
 ```shell
 xh PUT http://localhost:8080/api/v1/guestbook id:=1 title="Updated Title" comment="Updated Comment" commenter="Wim"
 ```
+
+### deleteGuestbookEntry
+```shell
+xh DELETE http://localhost:8080/api/v1/guestbook/1
+```

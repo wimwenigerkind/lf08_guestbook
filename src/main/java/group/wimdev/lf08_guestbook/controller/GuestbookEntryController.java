@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 @RestController
@@ -17,13 +18,13 @@ public class GuestbookEntryController {
 
     @PostMapping
     public ResponseEntity<GuestbookEntry> createGuestbookEntry(@RequestBody GuestbookEntry entry) {
-        entry = repository.save(entry);
+        entry = this.repository.save(entry);
         return new ResponseEntity<>(entry, HttpStatus.CREATED);
     }
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<GuestbookEntry> findGuestbookEntryById(@PathVariable Long id) {
-        Optional <GuestbookEntry> entry = repository.findById(id);
+        Optional<GuestbookEntry> entry = this.repository.findById(id);
         if (entry.isPresent()) {
             return new ResponseEntity<>(entry.get(), HttpStatus.OK);
         }
@@ -31,7 +32,11 @@ public class GuestbookEntryController {
     }
 
     @GetMapping
-    public ResponseEntity<Iterable<GuestbookEntry>> findAllGuestbookEntries() {
-        return ResponseEntity.ok((repository.findAllByOrderByIdDesc()));
+    public ResponseEntity<Iterable<GuestbookEntry>> findAllGuestbookEntries(@RequestParam(required = false) Integer year) {
+        if (year == null) {
+            return ResponseEntity.ok((this.repository.findAllByOrderByIdDesc()));
+        } else {
+            return ResponseEntity.ok(this.repository.findAllByDateBetweenOrderByDateDesc(LocalDate.of(year, 1, 1), LocalDate.of(year, 12, 31)));
+        }
     }
 }

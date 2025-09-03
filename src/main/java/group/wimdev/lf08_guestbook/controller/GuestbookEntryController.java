@@ -55,4 +55,10 @@ public class GuestbookEntryController {
        }
        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGuestbookEntry(@PathVariable Long id) {
+        repository.deleteById(id);
+    }
 }
